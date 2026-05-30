@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bárbara & Natalie — Nuestra Historia</title>
+<meta name="description" content="La historia de amor de Bárbara y Natalie, contada en mensajes.">
+<meta property="og:title" content="Bárbara & Natalie — Nuestra Historia">
+<meta property="og:description" content="51,897 mensajes. 3,316 te amos. Una historia real.">
+<meta name="theme-color" content="#110b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rose: #d4707a;
+  --rose-light: #e8a0a8;
+  --rose-pale: rgba(212, 112, 122, 0.12);
+  --gold: #c4935a;
+  --gold-light: #ddb97a;
+  --gold-pale: rgba(196, 147, 90, 0.1);
+  --ink: #faf0e8;
+  --ink-mid: rgba(250, 240, 232, 0.72);
+  --ink-soft: rgba(250, 240, 232, 0.42);
+  --ink-faint: rgba(250, 240, 232, 0.16);
+  --bg: #110b0b;
+  --card-bg: rgba(255, 255, 255, 0.032);
+  --card-border: rgba(250, 200, 150, 0.1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ==================== BACKGROUND ==================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 110% 70% at 10% 0%, rgba(140, 35, 50, 0.38) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 65% at 90% 100%, rgba(90, 25, 55, 0.42) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(40, 12, 12, 0.6) 0%, transparent 70%);
+  pointer-events: none;
+  animation: bgshift 10s ease-in-out infinite alternate;
+}
+@keyframes bgshift {
+  from { opacity: 0.75; }
+  to   { opacity: 1; }
+}
+
+/* ==================== PARTICLES ==================== */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: pfloat linear infinite;
+}
+@keyframes pfloat {
+  0%   { transform: translateY(110vh) scale(0.4); opacity: 0; }
+  8%   { opacity: 0.65; }
+  90%  { opacity: 0.18; }
+  100% { transform: translateY(-8vh) scale(1.1); opacity: 0; }
+}
+
+/* ==================== LAYOUT ==================== */
+.page { position: relative; z-index: 2; }
+
+section {
+  position: relative;
+  padding: 100px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 840px;
+}
+
+/* ==================== REVEAL ==================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.95s ease, transform 0.95s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+
+/* ==================== SECTION HEADERS ==================== */
+.sec-over {
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.62;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 6vw, 64px);
+  font-weight: 300;
+  text-align: center;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.05;
+}
+.sec-title em {
+  font-style: italic;
+  color: var(--rose-light);
+}
+.sec-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
+  letter-spacing: 0.07em;
+  margin-bottom: 56px;
+}
+
+/* ==================== HERO ==================== */
+#hero {
+  min-height: 100vh;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  gap: 0;
+}
+.hero-over {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeup 1s 0.4s forwards;
+}
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(58px, 13vw, 116px);
+  font-weight: 300;
+  line-height: 0.88;
+  color: var(--ink);
+  opacity: 0;
+  animation: fadeup 1.2s 0.7s forwards;
+  letter-spacing: -0.02em;
+}
+.hero-names .amp {
+  font-style: italic;
+  color: var(--rose-light);
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 3vw, 25px);
+  font-style: italic;
+  color: var(--gold-light);
+  font-weight: 300;
+  margin-top: 26px;
+  opacity: 0;
+  animation: fadeup 1s 1.2s forwards;
+}
+
+/* Counters */
+.hero-counters {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 52px;
+  opacity: 0;
+  animation: fadeup 1s 1.8s forwards;
+  border: 1px solid var(--ink-faint);
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 680px;
+  width: 100%;
+}
+.counter-block {
+  text-align: center;
+  flex: 1;
+  min-width: 160px;
+  padding: 28px 20px;
+  border-right: 1px solid var(--ink-faint);
+}
+.counter-block:last-child { border-right: none; }
+.counter-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--ink);
+}
+.counter-num .accent { color: var(--rose-light); }
+.counter-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.counter-sub {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+/* Anniversary badge */
+.anni-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(212,112,122,0.12), rgba(196,147,90,0.08));
+  border: 1px solid rgba(212, 112, 122, 0.32);
+  border-radius: 18px;
+  padding: 18px 36px;
+  margin-top: 28px;
+  opacity: 0;
+  animation: fadeup 1s 2.2s forwards;
+}
+.anni-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+.anni-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--rose-light);
+}
+.anni-heart { font-size: 17px; margin-top: 4px; }
+
+/* Scroll cue */
+.scroll-cue {
+  margin-top: 72px;
+  opacity: 0;
+  animation: fadeup 1s 2.8s forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, var(--ink-faint), transparent);
+  animation: scrl 2.2s 3.2s ease-in-out infinite;
+}
+@keyframes scrl {
+  0%, 100% { transform: scaleY(0.3) translateY(-10px); opacity: 0; }
+  55%       { transform: scaleY(1); opacity: 1; }
+}
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==================== STORY GRID ==================== */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+}
+@media (max-width: 580px) { .story-grid { grid-template-columns: 1fr; } }
+
+.story-card {
+  background: var(--ink-faint);
+  padding: 40px 34px;
+  position: relative;
+  overflow: hidden;
+}
+.story-card:nth-child(1) { border-radius: 20px 0 0 0; }
+.story-card:nth-child(2) { border-radius: 0 20px 0 0; }
+.story-card:nth-child(3) { border-radius: 0 0 0 20px; }
+.story-card:nth-child(4) { border-radius: 0 0 20px 0; background: rgba(212,112,122,0.07); border: 1px solid rgba(212,112,122,0.15); }
+@media (max-width: 580px) {
+  .story-card:nth-child(1) { border-radius: 20px 20px 0 0; }
+  .story-card:nth-child(2) { border-radius: 0; }
+  .story-card:nth-child(3) { border-radius: 0; }
+  .story-card:nth-child(4) { border-radius: 0 0 20px 20px; }
+}
+.story-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+  pointer-events: none;
+}
+.story-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 88px;
+  font-weight: 300;
+  color: var(--ink-faint);
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.story-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.story-date {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+.story-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.story-text { font-size: 14px; color: var(--ink-mid); line-height: 1.78; }
+
+/* ==================== TIMELINE ==================== */
+#timeline { padding: 80px 24px; }
+
+.tl-wrap {
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+  padding-top: 8px;
+}
+.tl-spine {
+  position: absolute;
+  left: 23px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(196,147,90,0.28) 8%,
+    rgba(212,112,122,0.38) 50%,
+    rgba(196,147,90,0.28) 92%,
+    transparent
+  );
+}
+.tl-item {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 52px;
+  align-items: flex-start;
+}
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot-wrap {
+  width: 48px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+.tl-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--rose-light);
+  background: var(--bg);
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.tl-dot.gold { border-color: var(--gold-light); }
+.tl-dot.big {
+  width: 18px;
+  height: 18px;
+  background: var(--rose);
+  border-color: var(--rose-light);
+  box-shadow: 0 0 0 5px rgba(212,112,122,0.13), 0 0 0 11px rgba(212,112,122,0.05);
+}
+.tl-dot.big::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,112,122,0.15);
+  animation: pulse-dot 3.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50%       { transform: scale(1.45); opacity: 0; }
+}
+.tl-body { flex: 1; }
+.tl-era {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+  opacity: 0.72;
+}
+.tl-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+.tl-heading em { font-style: italic; color: var(--rose-light); }
+.tl-text { font-size: 14px; color: var(--ink-mid); line-height: 1.78; }
+.tl-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  border: 1px solid;
+  font-weight: 500;
+}
+.tl-tag.rose  { border-color: rgba(212,112,122,0.4); color: var(--rose-light); background: rgba(212,112,122,0.08); }
+.tl-tag.gold  { border-color: rgba(196,147,90,0.4);  color: var(--gold-light); background: rgba(196,147,90,0.08);  }
+.tl-tag.heart { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+/* ==================== WRAPPED STATS ==================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 840px;
+}
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.stat-card:hover { transform: translateY(-3px); border-color: rgba(212,112,122,0.3); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 6vw, 66px);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-num .accent { color: var(--rose-light); font-style: italic; }
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.stat-sub { font-size: 11px; color: var(--ink-faint); margin-top: 5px; font-style: italic; }
+
+/* Big love number */
+.big-love {
+  text-align: center;
+  padding: 72px 24px;
+  position: relative;
+  z-index: 2;
+}
+.big-love-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(72px, 20vw, 210px);
+  font-weight: 300;
+  line-height: 0.85;
+  -webkit-text-stroke: 1px rgba(212,112,122,0.38);
+  color: transparent;
+  display: block;
+  letter-spacing: -0.03em;
+}
+.big-love-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3.5vw, 38px);
+  font-style: italic;
+  color: var(--rose-light);
+  display: block;
+  margin-top: 8px;
+}
+.big-love-sub {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 14px;
+}
+
+/* ==================== CHARTS ==================== */
+#charts { gap: 48px; }
+
+.chart-block {
+  background: var(--card-bg);
+  border: 1px solid var(--ink-faint);
+  border-radius: 22px;
+  padding: 36px;
+  width: 100%;
+  max-width: 840px;
+}
+.chart-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.chart-desc { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; }
+.chart-wrap { position: relative; width: 100%; }
+
+/* Bar chart */
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.bar-lbl { font-size: 12px; color: var(--ink-soft); text-align: right; }
+.bar-track { height: 7px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 4px; transition: width 1.8s cubic-bezier(0.16,1,0.3,1); }
+.bar-val   { font-size: 12px; color: var(--gold-light); font-weight: 500; }
+
+/* Hour heatmap */
+.hour-labels {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  margin-bottom: 5px;
+}
+.hour-lbl { font-size: 9px; text-align: center; color: var(--ink-faint); }
+.hour-grid { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+.hour-cell { height: 38px; border-radius: 3px; cursor: default; transition: opacity 0.2s; }
+.hour-cell:hover { opacity: 0.75; }
+
+/* Donut */
+.donut-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.donut-wrap { position: relative; width: 170px; height: 170px; flex-shrink: 0; }
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.donut-center-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--ink);
+}
+.donut-center-lbl { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-faint); }
+.donut-legend { display: flex; flex-direction: column; gap: 14px; }
+.dl-item { display: flex; align-items: center; gap: 10px; }
+.dl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dl-name { font-size: 14px; color: var(--ink-mid); }
+.dl-pct  { font-size: 11px; color: var(--gold-light); margin-left: auto; padding-left: 14px; }
+
+/* ==================== MEDIA CARDS ==================== */
+.media-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 840px;
+}
+.media-card {
+  flex: 1;
+  min-width: 150px;
+  background: var(--card-bg);
+  border: 1px solid var(--ink-faint);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.media-card:hover { transform: translateY(-3px); border-color: rgba(196,147,90,0.3); }
+.media-icon { font-size: 30px; display: block; margin-bottom: 10px; }
+.media-num  {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+.media-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+/* ==================== NICKNAMES ==================== */
+.nick-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 700px;
+}
+.nick {
+  border: 1px solid rgba(250,200,150,0.18);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-mid);
+  transition: all 0.25s;
+  cursor: default;
+}
+.nick:hover { border-color: rgba(212,112,122,0.45); color: var(--rose-light); transform: scale(1.04); }
+.nick.xl { font-size: 24px; border-color: rgba(212,112,122,0.35); color: var(--rose-light); }
+.nick.lg { font-size: 19px; }
+.nick.md { font-size: 15px; }
+.nick.sm { font-size: 13px; color: rgba(250,240,232,0.42); }
+
+/* Nickname counts row */
+.nick-counts {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 48px;
+}
+.nick-count-item { text-align: center; }
+.nick-count-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--ink);
+}
+.nick-count-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ==================== MEMORIES ==================== */
+#memories { gap: 24px; }
+
+.memory-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(250,200,150,0.09);
+  border-radius: 18px;
+  padding: 28px 30px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+  width: 100%;
+  max-width: 840px;
+}
+.memory-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  color: rgba(212,112,122,0.07);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.memory-card:hover { border-color: rgba(212,112,122,0.24); }
+.memory-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(15px, 2.5vw, 21px);
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.68;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.memory-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.memory-sender { color: var(--rose-light); font-weight: 500; }
+.mem-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+/* ==================== FINAL LETTER ==================== */
+#letter {
+  text-align: center;
+  gap: 24px;
+  padding: 120px 24px 160px;
+}
+.letter-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 80px);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+.letter-title em { color: var(--rose-light); font-style: italic; }
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(16px, 2.5vw, 23px);
+  font-style: italic;
+  color: var(--ink-mid);
+  max-width: 600px;
+  line-height: 1.88;
+  font-weight: 300;
+}
+.letter-sig {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 30px);
+  color: var(--gold-light);
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 640px) {
+  section { padding: 72px 16px; }
+  .hero-counters { flex-direction: column; }
+  .counter-block { border-right: none; border-bottom: 1px solid var(--ink-faint); }
+  .counter-block:last-child { border-bottom: none; }
+  .tl-item { gap: 20px; }
+  .chart-block { padding: 24px 18px; }
+  .bar-row { grid-template-columns: 72px 1fr 46px; }
+  .nick-counts { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="page">
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+    <p class="hero-over">Bárbara Chan &amp; Natalie · Una historia de amor</p>
+    <h1 class="hero-names">
+      Nuestra<br>
+      <span class="amp">Historia</span>
+    </h1>
+    <p class="hero-tagline">todo empezó antes de que supiéramos que era el inicio</p>
+
+    <div class="hero-counters">
+      <div class="counter-block">
+        <div class="counter-num" id="cDaysKnown"><span class="accent">—</span></div>
+        <div class="counter-label">días desde que nos conocimos</div>
+        <div class="counter-sub">14 de marzo de 2025</div>
+      </div>
+      <div class="counter-block">
+        <div class="counter-num" id="cDaysNovias"><span class="accent">—</span></div>
+        <div class="counter-label">días siendo novias</div>
+        <div class="counter-sub">desde el 12 de octubre de 2025</div>
+      </div>
+      <div class="counter-block">
+        <div class="counter-num">51<span class="accent">,897</span></div>
+        <div class="counter-label">mensajes de amor</div>
+        <div class="counter-sub">en el chat de WhatsApp</div>
+      </div>
+    </div>
+
+    <div class="anni-badge">
+      <div class="anni-label">Aniversario oficial</div>
+      <div class="anni-date">12 de octubre de 2025</div>
+      <div class="anni-heart">❤️</div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>nuestra historia</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ====== CÓMO EMPEZÓ TODO ====== -->
+  <section id="story">
+    <div class="inner">
+      <p class="sec-over reveal">El comienzo</p>
+      <h2 class="sec-title reveal">Cómo empezó <em>todo</em></h2>
+      <p class="sec-sub reveal">tres momentos que cambiaron sus vidas para siempre</p>
+      <div class="story-grid">
+        <div class="story-card reveal delay-1">
+          <span class="story-num">1</span>
+          <span class="story-icon">💬</span>
+          <p class="story-date">8 de febrero de 2025</p>
+          <h3 class="story-heading">El primer mensaje</h3>
+          <p class="story-text">Antes de saber que serían inseparables, dos chicas empezaron a escribirse. No fue algo planeado — fue el universo abriendo la primera puerta sin que nadie se diera cuenta.</p>
+        </div>
+        <div class="story-card reveal delay-2">
+          <span class="story-num">2</span>
+          <span class="story-icon">🌸</span>
+          <p class="story-date">14 de marzo de 2025</p>
+          <h3 class="story-heading">Nos conocimos</h3>
+          <p class="story-text">En la escuela, en persona, por primera vez. Ese día una mirada o una sonrisa cambió todo sin que ninguna se diera cuenta todavía. 35 días después del primer mensaje.</p>
+        </div>
+        <div class="story-card reveal delay-1">
+          <span class="story-num">3</span>
+          <span class="story-icon">❤️</span>
+          <p class="story-date">12 de octubre de 2025</p>
+          <h3 class="story-heading">Comenzamos</h3>
+          <p class="story-text">Oficialmente novias. Ese día dejó de ser "quizás" y se volvió "sí, para siempre". El 12 de octubre es su aniversario: el día que eligieron serlo todo la una para la otra.</p>
+        </div>
+        <div class="story-card reveal delay-2">
+          <span class="story-num">4</span>
+          <span class="story-icon">📱</span>
+          <p class="story-date">20 de febrero de 2026</p>
+          <h3 class="story-heading">El chat que guardamos</h3>
+          <p class="story-text">La exportación de WhatsApp comienza aquí — ya siendo novias, ya con 51,897 mensajes de amor, 3,316 "te amos" y una racha de 99 días sin dejar de hablarse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TIMELINE EMOCIONAL ====== -->
+  <section id="timeline">
+    <p class="sec-over reveal">Línea del tiempo</p>
+    <h2 class="sec-title reveal">Del primer mensaje al <em>amor eterno</em></h2>
+    <p class="sec-sub reveal">cada hito, un capítulo de su historia</p>
+
+    <div class="tl-wrap reveal">
+      <div class="tl-spine"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot gold"></div></div>
+        <div class="tl-body">
+          <p class="tl-era">8 de febrero de 2025</p>
+          <h3 class="tl-heading">El primer mensaje registrado</h3>
+          <p class="tl-text">Un mensaje. Una conversación que nadie sabía que sería el inicio de algo hermoso. Las primeras palabras de una historia que aún se está escribiendo.</p>
+          <span class="tl-tag gold">Inicio del hilo</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <p class="tl-era">14 de marzo de 2025</p>
+          <h3 class="tl-heading">Nos conocimos en <em>persona</em></h3>
+          <p class="tl-text">En la escuela. Cara a cara por primera vez. Ese momento tiene un peso especial — es cuando dejaron de ser solo nombres en una pantalla y se volvieron reales la una para la otra.</p>
+          <span class="tl-tag rose">35 días después del primer mensaje</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot big"></div></div>
+        <div class="tl-body">
+          <p class="tl-era">12 de octubre de 2025 · Aniversario ❤️</p>
+          <h3 class="tl-heading">Comenzamos nuestra <em>relación</em></h3>
+          <p class="tl-text">Oficialmente juntas. Este es el día que más importa — el que celebran, el que recuerdan, el que las define como pareja. Desde ese día, eligieron la una a la otra.</p>
+          <span class="tl-tag heart">212 días después de conocerse · aniversario oficial</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot gold"></div></div>
+        <div class="tl-body">
+          <p class="tl-era">21 de febrero de 2026 · 12:21 AM</p>
+          <h3 class="tl-heading">El primer "te amo" del chat</h3>
+          <p class="tl-text">Natalie fue la primera. A medianoche, dos palabras que ya se habían dicho mil veces, pero esta vez quedaron guardadas para siempre en el archivo.</p>
+          <span class="tl-tag rose">Natalie → Bárbara</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <p class="tl-era">17 de marzo de 2026</p>
+          <h3 class="tl-heading">El día récord: <em>1,476 mensajes</em></h3>
+          <p class="tl-text">Un miércoles de marzo que batió todos los registros. ¿Qué pasó ese día? Solo ellas lo saben. Lo que queda claro es que ese día tenían mucho, mucho que decirse.</p>
+          <span class="tl-tag gold">Récord absoluto del chat</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <p class="tl-era">29 de mayo de 2026 · 9:48 PM</p>
+          <h3 class="tl-heading">El último mensaje del archivo</h3>
+          <p class="tl-text">"descansa te amo" — Natalie. El cierre perfecto de este capítulo del archivo. Porque siempre, sin importar nada, la última palabra es amor.</p>
+          <span class="tl-tag rose">Hasta aquí el archivo, no la historia</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== WRAPPED STATS ====== -->
+  <section id="wrapped" style="background: linear-gradient(180deg, transparent, rgba(100,15,25,0.1), transparent);">
+    <p class="sec-over reveal">Nuestra historia en números</p>
+    <h2 class="sec-title reveal">Todo lo que <em>somos</em></h2>
+    <p class="sec-sub reveal">extraído de 51,897 mensajes reales</p>
+    <div class="stats-grid">
+      <div class="stat-card reveal delay-1">
+        <div class="stat-num">51<span class="accent">,897</span></div>
+        <div class="stat-label">Mensajes totales</div>
+        <div class="stat-sub">~529 por día en el chat</div>
+      </div>
+      <div class="stat-card reveal delay-2">
+        <div class="stat-num">99</div>
+        <div class="stat-label">Días de racha perfecta</div>
+        <div class="stat-sub">hablaron cada día sin excepción</div>
+      </div>
+      <div class="stat-card reveal delay-3">
+        <div class="stat-num">3<span class="accent">,316</span></div>
+        <div class="stat-label">"Te amo" en el chat</div>
+        <div class="stat-sub">~34 por día</div>
+      </div>
+      <div class="stat-card reveal delay-1">
+        <div class="stat-num">392</div>
+        <div class="stat-label">Videollamadas</div>
+        <div class="stat-sub">horas y horas de verla</div>
+      </div>
+      <div class="stat-card reveal delay-2">
+        <div class="stat-num">396</div>
+        <div class="stat-label">Fotos compartidas</div>
+        <div class="stat-sub">cada momento guardado</div>
+      </div>
+      <div class="stat-card reveal delay-3">
+        <div class="stat-num">363</div>
+        <div class="stat-label">Mensajes de voz</div>
+        <div class="stat-sub">para escuchar su voz</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG LOVE NUMBER -->
+  <div class="big-love">
+    <span class="big-love-num">3,316</span>
+    <span class="big-love-label">veces dijeron "te amo"</span>
+    <p class="big-love-sub">y cuántas más se quedaron sin escribir</p>
+  </div>
+
+  <!-- ====== CHARTS ====== -->
+  <section id="charts">
+
+    <div class="chart-block reveal">
+      <h3 class="chart-title">Mensajes por mes</h3>
+      <p class="chart-desc">Cómo creció la intensidad de su relación — marzo fue su mes más ardiente</p>
+      <div class="chart-wrap" style="height: 250px;">
+        <canvas id="monthlyChart" role="img" aria-label="Mensajes por mes: Febrero 3543, Marzo 21904, Abril 15286, Mayo 11164">Mensajes por mes 2026.</canvas>
+      </div>
+    </div>
+
+    <div class="chart-block reveal">
+      <h3 class="chart-title">¿Quién escribió más?</h3>
+      <p class="chart-desc">Casi perfectamente equilibradas — dos personas completamente entregadas</p>
+      <div class="donut-row">
+        <div class="donut-wrap">
+          <canvas id="donutChart" role="img" aria-label="Bárbara 50.4%, Natalie 49.6%">Participación por persona.</canvas>
+          <div class="donut-center">
+            <div class="donut-center-num">≈50/50</div>
+            <div class="donut-center-lbl">equilibrio</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item">
+            <div class="dl-dot" style="background: #d4707a;"></div>
+            <div class="dl-name">Bárbara Chan</div>
+            <div class="dl-pct">50.4% · 26,135</div>
+          </div>
+          <div class="dl-item">
+            <div class="dl-dot" style="background: #c4935a;"></div>
+            <div class="dl-name">Natalie 🥇🧸</div>
+            <div class="dl-pct">49.6% · 25,762</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-block reveal">
+      <h3 class="chart-title">Su hora favorita para hablar</h3>
+      <p class="chart-desc">Las 2 PM es cuando más se buscan — 6,664 mensajes a esa sola hora</p>
+      <div class="hour-labels" id="hLabels"></div>
+      <div class="hour-grid" id="hGrid"></div>
+    </div>
+
+    <div class="chart-block reveal">
+      <h3 class="chart-title">Evolución del "te amo"</h3>
+      <p class="chart-desc">Cuántas veces se lo dijeron cada mes — marzo fue su mes más amoroso</p>
+      <div class="chart-wrap" style="height: 200px;">
+        <canvas id="teAmoChart" role="img" aria-label="Te amo por mes: Febrero 228, Marzo 1466, Abril 768, Mayo 854">Te amo por mes.</canvas>
+      </div>
+    </div>
+
+    <div class="chart-block reveal">
+      <h3 class="chart-title">Actividad por día de la semana</h3>
+      <p class="chart-desc">El martes es el día que más se hablan — 9,262 mensajes en total</p>
+      <div id="dowBars" style="margin-top: 8px;"></div>
+    </div>
+
+  </section>
+
+  <!-- ====== LO QUE COMPARTIERON ====== -->
+  <section style="padding: 72px 24px; gap: 32px;">
+    <p class="sec-over reveal">Más que palabras</p>
+    <h2 class="sec-title reveal">Lo que <em>compartieron</em></h2>
+    <p class="sec-sub reveal">su amor no solo vivió en texto</p>
+    <div class="media-row">
+      <div class="media-card reveal delay-1">
+        <span class="media-icon">📹</span>
+        <div class="media-num">392</div>
+        <div class="media-label">Videollamadas</div>
+      </div>
+      <div class="media-card reveal delay-2">
+        <span class="media-icon">📸</span>
+        <div class="media-num">396</div>
+        <div class="media-label">Fotos</div>
+      </div>
+      <div class="media-card reveal delay-3">
+        <span class="media-icon">🎤</span>
+        <div class="media-num">363</div>
+        <div class="media-label">Audios</div>
+      </div>
+      <div class="media-card reveal delay-1">
+        <span class="media-icon">🌅</span>
+        <div class="media-num">1,476</div>
+        <div class="media-label">Récord en un día</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== NICKNAMES ====== -->
+  <section style="padding: 72px 24px; text-align: center; gap: 32px;">
+    <p class="sec-over reveal">Su idioma privado</p>
+    <h2 class="sec-title reveal">Los apodos que se <em>inventaron</em></h2>
+    <p class="sec-sub reveal">palabras que solo existen entre ellas</p>
+    <div class="nick-cloud reveal">
+      <span class="nick xl">amor</span>
+      <span class="nick xl">mi amor</span>
+      <span class="nick lg">mi vida</span>
+      <span class="nick lg">coshita</span>
+      <span class="nick lg">princesa</span>
+      <span class="nick lg">amorcito</span>
+      <span class="nick md">vida mía</span>
+      <span class="nick md">mi princesa</span>
+      <span class="nick sm">amorcitooo</span>
+      <span class="nick sm">mi coshita</span>
+    </div>
+    <div class="nick-counts reveal">
+      <div class="nick-count-item">
+        <div class="nick-count-num">4,121</div>
+        <div class="nick-count-label">veces "amor"</div>
+      </div>
+      <div class="nick-count-item">
+        <div class="nick-count-num">644</div>
+        <div class="nick-count-label">veces "mi vida"</div>
+      </div>
+      <div class="nick-count-item">
+        <div class="nick-count-num">231</div>
+        <div class="nick-count-label">veces "coshita"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== MEMORIES ====== -->
+  <section id="memories">
+    <p class="sec-over reveal">Sus palabras reales</p>
+    <h2 class="sec-title reveal">Los mensajes que <em>quedan</em></h2>
+    <p class="sec-sub reveal">extraídos entre miles, los que más amor tienen</p>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"mi princesa te amo con mi vida y no sabes cuánto me duele que te vayas pero ya sé que nos toca por un bien común… y mira que no me pongo triste fácil"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Bárbara</span>
+        <span class="mem-dot"></span>
+        <span>22 mayo 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"mi amor no sabes cuánto te amo cada día más y lo cuanto que le agradezco a Dios por haberme puesto con la niña más hermosa, bondadosa, linda y estúpidamente maravillosa"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Bárbara</span>
+        <span class="mem-dot"></span>
+        <span>16 mayo 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"te amo siempre y para siempre mi vida SIEMPRE"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Natalie</span>
+        <span class="mem-dot"></span>
+        <span>4 marzo 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"para que yo extrañe a alguien es difícil… y a ti te extraño cada fk segundo"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Bárbara</span>
+        <span class="mem-dot"></span>
+        <span>8 marzo 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"quiero estar como un koala encima tuyo y ya. me puedo dormir ahí"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Natalie</span>
+        <span class="mem-dot"></span>
+        <span>8 marzo 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"tú eles mi vida. siempre"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Natalie</span>
+        <span class="mem-dot"></span>
+        <span>8 marzo 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"gashas por estar siempre y aguantarme de todas las maneras te amo como no tienes idea y cada día más"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Natalie</span>
+        <span class="mem-dot"></span>
+        <span>12 abril 2026</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <p class="memory-text">"sabes que si fuera por mí me quedo contigo. pero no puedo"</p>
+      <div class="memory-meta">
+        <span class="memory-sender">Bárbara</span>
+        <span class="mem-dot"></span>
+        <span>8 marzo 2026</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ====== FINAL LETTER ====== -->
+  <section id="letter">
+    <p class="sec-over reveal">Para Natalie</p>
+    <h2 class="letter-title reveal">Una historia<br>de <em>amor real</em></h2>
+    <p class="letter-body reveal">
+      No fue amor a primera vista —<br>
+      fue algo mejor: fue amor construido.<br><br>
+      Un primer mensaje que no sabía que cambiaba todo.<br>
+      Una sonrisa en la escuela que lo confirmó.<br>
+      Un 12 de octubre que lo hizo oficial.<br><br>
+      Y desde entonces, 51,897 mensajes,<br>
+      3,316 "te amos",<br>
+      99 días sin dejar de hablarse<br>
+      y una promesa que no cabe en ningún archivo.
+    </p>
+    <p class="letter-sig reveal">— con todo mi corazoncito 🤍</p>
+  </section>
+
+</div><!-- .page -->
+
+<script>
+// ==================== PARTICLES ====================
+(function() {
+  const pc = document.getElementById('particles');
+  const cols = ['rgba(212,112,122,', 'rgba(196,147,90,', 'rgba(250,200,180,'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = Math.random() * 3 + 1.5;
+    const col = cols[Math.floor(Math.random() * cols.length)];
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;`
+      + `background:${col}0.55);`
+      + `animation-duration:${12 + Math.random()*13}s;`
+      + `animation-delay:${Math.random()*16}s`;
+    pc.appendChild(p);
+  }
+})();
+
+// ==================== LIVE COUNTERS ====================
+(function() {
+  const today  = new Date();
+  const known  = new Date('2025-03-14');
+  const novias = new Date('2025-10-12');
+  const day    = 1000 * 60 * 60 * 24;
+  const dKnown  = Math.floor((today - known)  / day);
+  const dNovias = Math.floor((today - novias) / day);
+  const fmt = n => n.toLocaleString('es');
+  document.getElementById('cDaysKnown').innerHTML  = `<span class="accent">${fmt(dKnown)}</span>`;
+  document.getElementById('cDaysNovias').innerHTML = `<span class="accent">${fmt(dNovias)}</span>`;
+})();
+
+// ==================== INTERSECTION OBSERVER ====================
+(function() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
+
+// ==================== CHARTS ====================
+const gc = 'rgba(250,240,232,0.07)';
+const tc = 'rgba(250,240,232,0.45)';
+
+// Monthly messages
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Feb 2026', 'Mar 2026', 'Abr 2026', 'May 2026'],
+    datasets: [{
+      label: 'Mensajes',
+      data: [3543, 21904, 15286, 11164],
+      backgroundColor: [
+        'rgba(196,147,90,0.55)',
+        'rgba(212,112,122,0.88)',
+        'rgba(212,112,122,0.65)',
+        'rgba(212,112,122,0.45)'
+      ],
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => `${c.parsed.y.toLocaleString()} mensajes` } }
+    },
+    scales: {
+      x: { grid: { color: gc }, ticks: { color: tc } },
+      y: { grid: { color: gc }, ticks: { color: tc, callback: v => v >= 1000 ? (v/1000) + 'k' : v } }
+    }
+  }
+});
+
+// Donut
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Bárbara', 'Natalie'],
+    datasets: [{
+      data: [26135, 25762],
+      backgroundColor: ['#d4707a', '#c4935a'],
+      borderWidth: 0,
+      hoverOffset: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    cutout: '76%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => `${c.label}: ${c.parsed.toLocaleString()}` } }
+    }
+  }
+});
+
+// Hour heatmap — real data
+(function() {
+  const hourData = {
+    0:33,  1:6,   2:11,  3:8,   4:68,  5:1381, 6:1912, 7:1002,
+    8:1881,9:2383,10:2261,11:2742,12:2544,13:2760,14:6664,15:5353,
+    16:5417,17:4280,18:3622,19:3102,20:2173,21:1133,22:756,23:405
+  };
+  const maxH = 6664;
+  const hL = document.getElementById('hLabels');
+  const hG = document.getElementById('hGrid');
+  for (let h = 0; h < 24; h++) {
+    const l = document.createElement('div');
+    l.className = 'hour-lbl';
+    l.textContent = h % 6 === 0 ? h + 'h' : '';
+    hL.appendChild(l);
+    const c = document.createElement('div');
+    c.className = 'hour-cell';
+    const t = hourData[h] / maxH;
+    const r = Math.round(178 + t * 34);
+    const g = Math.round(72  + t * 32);
+    const b = Math.round(78);
+    c.style.background = `rgba(${r},${g},${b},${(0.1 + t * 0.8).toFixed(2)})`;
+    c.title = `${h}:00 — ${hourData[h].toLocaleString()} mensajes`;
+    hG.appendChild(c);
+  }
+})();
+
+// Te amo evolution
+new Chart(document.getElementById('teAmoChart'), {
+  type: 'line',
+  data: {
+    labels: ['Feb 2026', 'Mar 2026', 'Abr 2026', 'May 2026'],
+    datasets: [{
+      label: 'Te amo',
+      data: [228, 1466, 768, 854],
+      borderColor: '#d4707a',
+      backgroundColor: 'rgba(212,112,122,0.07)',
+      borderWidth: 2,
+      pointBackgroundColor: '#d4707a',
+      pointRadius: 5,
+      fill: true,
+      tension: 0.45
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gc }, ticks: { color: tc } },
+      y: { grid: { color: gc }, ticks: { color: tc, callback: v => v.toLocaleString() } }
+    }
+  }
+});
+
+// Day of week bars — real data
+(function() {
+  const dowData = [
+    { day: 'Lunes',     val: 8664 },
+    { day: 'Martes',    val: 9262 },
+    { day: 'Miércoles', val: 8961 },
+    { day: 'Jueves',    val: 6919 },
+    { day: 'Viernes',   val: 5321 },
+    { day: 'Sábado',    val: 6644 },
+    { day: 'Domingo',   val: 6126 }
+  ];
+  const maxV = 9262;
+  const cont = document.getElementById('dowBars');
+  dowData.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const pct = ((d.val / maxV) * 100).toFixed(1);
+    row.innerHTML = `
+      <div class="bar-lbl">${d.day}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:linear-gradient(to right,rgba(212,112,122,0.35),rgba(212,112,122,0.85))"></div>
+      </div>
+      <div class="bar-val">${d.val.toLocaleString()}</div>`;
+    cont.appendChild(row);
+  });
+})();
+</script>
+
+</body>
+</html>
